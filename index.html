@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Shriyu 💗</title>
+    <link href="https://fonts.googleapis.com/css2?family=Courier+Prime&family=Pacifico&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --pink: #ff4d8d;
+            --white: #ffffff;
+            --transition: background 0.8s ease;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background-color: #1a1a1a;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Courier Prime', monospace;
+            overflow: hidden;
+        }
+
+        #phone-frame {
+            width: 100%;
+            max-width: 375px;
+            height: 100%;
+            max-height: 812px;
+            background: linear-gradient(180deg, #ff758c 0%, #ff7eb3 100%);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition);
+        }
+
+        /* Floating Hearts Animation */
+        .heart-particle {
+            position: absolute;
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 20px;
+            user-select: none;
+            pointer-events: none;
+            animation: fall linear forwards;
+            z-index: 1;
+        }
+        @keyframes fall {
+            to { transform: translateY(900px) rotate(360deg); opacity: 0; }
+        }
+
+        /* Crumpled Paper Effect */
+        #phone-frame::after {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: url("https://www.transparenttextures.com/patterns/crumpled-paper.png");
+            opacity: 0.15;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        .slide {
+            position: absolute;
+            inset: 0;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 25px;
+            text-align: center;
+            z-index: 5;
+        }
+
+        .slide.active {
+            display: flex;
+            animation: slideUp 0.5s ease-out forwards;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Shake animation for Angry Slide */
+        .shake { animation: shake 0.5s ease-in-out infinite; }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        h2 { font-family: 'Pacifico', cursive; color: white; margin-bottom: 15px; font-size: 1.4rem; line-height: 1.3; text-shadow: 2px 2px 4px rgba(0,0,0,0.2); }
+        p { color: white; margin-bottom: 20px; line-height: 1.5; font-size: 0.9rem; font-weight: bold; }
+
+        .sticker-box {
+            width: 140px;
+            height: 140px;
+            background: white;
+            border-radius: 30px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 70px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            transform: rotate(-3deg);
+        }
+
+        .btn {
+            background: white;
+            color: var(--pink);
+            border: none;
+            padding: 14px 30px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            width: 80%;
+            margin: 5px 0;
+            z-index: 20;
+        }
+
+        .input-field {
+            padding: 12px;
+            border-radius: 10px;
+            border: none;
+            margin-bottom: 15px;
+            width: 80%;
+            text-align: center;
+            font-family: 'Courier Prime', monospace;
+            font-weight: bold;
+        }
+
+        .insta-chat { background: white; border-radius: 20px; padding: 20px; text-align: left; width: 90%; z-index: 20; }
+    </style>
+</head>
+<body>
+
+<div id="phone-frame" id="frame">
+
+    <div class="slide active" id="slide1">
+        <div class="insta-chat">
+            <p style="color:#333;"><strong>Your Baby ❤️</strong></p>
+            <p style="color: #444; font-weight: normal; margin-top:10px;">Hey baby, I made a little surprise for you you are not allowed to skip itttt 🥺</p>
+            <div style="display: flex; flex-direction: column; align-items: center; margin-top: 15px;">
+                <button class="btn" onclick="goTo('slide3', '#ff758c')">Yes</button>
+                <button class="btn" style="background:#eee; font-size: 0.8rem; width: 60%;" onclick="goTo('slide2', '#444')">I'll skip</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide" id="slide2">
+        <div class="sticker-box shake">😤</div>
+        <h2>did you just say 'i'll skip'???</h2>
+        <p>Try again. Now. 😤</p>
+        <button class="btn" onclick="goTo('slide1', '#ff758c')">Sorry, Try again</button>
+    </div>
+
+    <div class="slide" id="slide3">
+        <div class="sticker-box">🥳</div>
+        <h2>Gooddd girl shriyuuu 🥰</h2>
+        <p>AREEEEE YOUUUUU READYYYYYY !!?</p>
+        <button class="btn" onclick="goTo('slide4', '#ff4d4d')">YESSS!</button>
+    </div>
+
+    <div class="slide" id="slide4">
+        <h2>HAPPY ROSE DAY MY POOKIEEEE SHRIYUU 🥰💗</h2>
+        <div class="sticker-box">🌹</div>
+        <p>HYA VARSHI VIRTUAL ROSE GHE NEXT VARSHI TULA REAL VALA DETO!!</p>
+        <button class="btn" onclick="goTo('slide5', '#ff4d8d')">Next</button>
+    </div>
+
+    <div class="slide" id="slide5">
+        <h2>HAPPY PROPOSE DAYY DIPLOMAT MADAM !!</h2>
+        <div class="sticker-box">💍</div>
+        <p>HITE OPTION NHIYE TULA ADHICH HO BOLI AHES I MEAN MI BOLO HO !! TRI EKDA VICHARTO WILL YOU BE MINE ?</p>
+        <button class="btn" onclick="goTo('slide6', '#7b4397')">Next</button>
+    </div>
+
+    <div class="slide" id="slide6">
+        <h2>HAPPY CHOCOLATE DAYY SHARUUU !!!</h2>
+        <div class="sticker-box">🍫</div>
+        <p>KA PAHJE CHOCOLATE DIET VR AHES NA 🤔 TRI EK DIVS CHEAT KELA TR CHALTA DIET LA MALA NOKO KARUS 😭</p>
+        <button class="btn" onclick="goTo('slide7', '#6d4c41')">Next</button>
+    </div>
+
+    <div class="slide" id="slide7">
+        <h2>HAPPY TEDDY DAY MY TEDDY !!</h2>
+        <div class="sticker-box">🧸</div>
+        <p>TEDDY DILA ASTA BUT TULA KA DEUU !! <br><br> JK TULACH DNR TUJYA SHIVAY KONALA DNR AHEE 😭😭</p>
+        <button class="btn" onclick="goTo('slide8', '#009688')">Next</button>
+    </div>
+
+    <div class="slide" id="slide8">
+        <h2>HAPPY PROMISEEE DAYYYYYY PROMISEE MODNARII !!</h2>
+        <div class="sticker-box">🤙</div>
+        <p>MI TR PROMISE ADHICH KELA MAHNUN NO NEED 😏 BUT EK PROMISE KRTOOO MI TULA ROZ TRASS DNR !!</p>
+        <button class="btn" onclick="goTo('slide9', '#3f51b5')">Next</button>
+    </div>
+
+    <div class="slide" id="slide9">
+        <h2>HAPPY HUG DAYYYYY MY HG</h2>
+        <div class="sticker-box">🫂</div>
+        <p>APLA AJUN EK PN HUG NHI JALA BUT HOIL LVKRCH ANI THEVA JI FEELING ASEL NA TI FEELING IS JUST PERFECT</p>
+        <button class="btn" onclick="goTo('slide10', '#e91e63')">Next</button>
+    </div>
+
+    <div class="slide" id="slide10">
+        <h2>HAPPY KISSS DAYYY GONDAS BAL !!</h2>
+        <div class="sticker-box">💋</div>
+        <p>HA DIVS NEXT YR NAKKI CELEBRATE KARU 😭😭 BAKKICHE GELE UDT BUT HA TRI KARUCHH 😭😭 UK WHY !!</p>
+        <button class="btn" onclick="goTo('mathsGate', '#222')">Final Surprise Unlock Kar!</button>
+    </div>
+
+    <div class="slide" id="mathsGate">
+        <h2>WAIT! ONE LAST TEST 🤓</h2>
+        <p>TUJYA MATHS 1 CHYA CLASS TEST CHE MARKS KITTI HOTEY?</p>
+        <input type="number" id="mathsScore" class="input-field" placeholder="Enter marks here...">
+        <button class="btn" onclick="checkMaths()">Unlock Finale</button>
+        <p id="mathsError" style="color: #ffeb3b; font-size: 0.8rem; margin-top: 10px;"></p>
+    </div>
+
+    <div class="slide" id="slide11">
+        <h2>HAPPY VALENTINES DAY SHEMDIIIII !!!</h2>
+        <div class="sticker-box">❤️</div>
+        <h1 style="color: white; font-family: 'Pacifico', cursive; font-size: 2.5rem;">I LOVE YOU</h1>
+        <p>Challenge Completed! ✅</p>
+        <button class="btn" style="width: 50%; font-size: 0.8rem;" onclick="location.reload()">Restart ↻</button>
+    </div>
+
+</div>
+
+<script>
+    function goTo(id, bgColor) {
+        document.querySelectorAll('.slide').forEach(s => s.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+        if(bgColor) {
+            document.getElementById('phone-frame').style.background = bgColor;
+        }
+    }
+
+    function checkMaths() {
+        const val = document.getElementById('mathsScore').value;
+        if(val == "3") {
+            goTo('slide11', 'linear-gradient(45deg, #ff3366, #ff99cc)');
+            startHearts();
+        } else {
+            document.getElementById('mathsError').innerText = "Wrong! Abhyas kar jaa! (Or ask me for the answer 😂)";
+        }
+    }
+
+    // Heart Particle System
+    function startHearts() {
+        setInterval(() => {
+            const heart = document.createElement('div');
+            heart.classList.add('heart-particle');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            document.getElementById('phone-frame').appendChild(heart);
+            setTimeout(() => heart.remove(), 5000);
+        }, 300);
+    }
+</script>
+
+</body>
+</html>
